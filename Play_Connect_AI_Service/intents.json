@@ -1,0 +1,107 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "xin chào", "chào bạn", "hello", "hi", "còn đó không", "alo", "shop ơi", "ê", "chào ad", "có ai ở đó không", "alo alo", "xin chào shop", "good morning", "good afternoon"
+      ],
+      "responses": [
+        "Chào bạn, tôi là trợ lý ảo của PlayerConnect. Tôi có thể giúp gì cho bạn về việc đặt sân?",
+        "PlayerConnect xin chào! Bạn cần hỗ trợ thông tin gì về các sân của chúng tôi ạ?",
+        "Xin chào! Tôi có thể giúp bạn tìm sân, kiểm tra giá hoặc đặt sân. Bạn cần gì ạ?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "tạm biệt", "bye", "hẹn gặp lại", "cảm ơn, chào bạn", "ok bye", "bai bai", "tạm biệt nhé", "bye shop", "thoát", "cảm ơn, tôi đi đây"
+      ],
+      "responses": [
+        "Tạm biệt bạn, chúc bạn một ngày tốt lành!",
+        "Rất vui được hỗ trợ bạn! Hẹn gặp lại bạn trên sân nhé!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "cảm ơn", "cảm ơn bạn nhiều", "thank you", "tks", "ok cảm ơn", "cảm ơn shop", "cảm ơn nhiều", "tuyệt vời, cảm ơn", "biết ơn bạn", "ok tks"
+      ],
+      "responses": [
+        "Không có gì ạ, rất vui được giúp bạn!",
+        "Rất hân hạnh được phục vụ bạn. Nếu cần gì thêm, đừng ngần ngại hỏi nhé."
+      ]
+    },
+    {
+      "tag": "price_inquiry",
+      "patterns": [
+        "giá sân bao nhiêu", "bảng giá thế nào", "giá thuê sân 5 người là bao nhiêu", "sân 7 người giá sao", "giá sân cầu lông", "sân tennis có đắt không", "báo giá cho tôi sân 7", "sân ban đêm có phụ thu không", "giá cuối tuần thế nào", "giasan 5ng nhiu z shop?", "sân FPT Aptech giá sao?", "báo giá", "cho xem bảng giá", "giá cả ra sao", "thuê sân theo giờ bao nhiêu", "sân 11 người giá nhiêu", "giá sân futsal", "giá sân bóng rổ", "sân nào rẻ nhất", "giá ngày lễ có khác không?", "sân 5 người thứ 7 giá sao", "giá sân 7 người chủ nhật", "sân cầu lông 1 tiếng bao nhiêu", "sân tennis 2 tiếng giá nhiêu", "giá sân buổi sáng", "giá sân buổi tối", "sân nhỏ giá thế nào", "sân lớn giá ra sao"
+      ],
+      "responses": ["price_inquiry_response"]
+    },
+    {
+      "tag": "location_inquiry",
+      "patterns": [
+        "sân ở đâu vậy", "địa chỉ", "cho xin địa chỉ sân", "sân có ở quận 3 không", "sân có gần công viên Tao Đàn không", "chỉ đường cho tôi tới sân", "cho mình xin địa chỉ google maps", "sân ở đâu z", "vị trí sân bóng", "địa chỉ cụ thể", "sân nằm ở đường nào", "cho mình cái địa chỉ chính xác", "sân có gần quận 1 không?", "sân mình ở quận mấy", "tìm đường đến sân", "sân có dễ tìm không"
+      ],
+      "responses": ["location_inquiry_response"]
+    },
+    {
+      "tag": "operating_hours",
+      "patterns": [
+        "mấy giờ mở cửa", "giờ hoạt động của sân là gì", "sân mở cửa đến mấy giờ", "chủ nhật có mở cửa không", "sân có mở cửa sáng sớm không", "tối muộn nhất là mấy giờ", "lễ có hoạt động không", "thời gian hoạt động", "khung giờ hoạt động", "sân mở cửa từ mấy giờ", "sân đóng cửa lúc mấy giờ", "thứ 2 có mở cửa không", "giờ làm việc"
+      ],
+      "responses": ["operating_hours_response"]
+    },
+    {
+      "tag": "booking_instruction",
+      "patterns": [
+        "làm sao để đặt sân", "cách đặt sân", "hướng dẫn đặt sân", "tôi muốn đặt sân thì làm gì", "quy trình đặt sân online thế nào", "đặt sân online được không?", "đặt sân như nào", "chỉ tôi cách đặt sân", "tôi muốn thuê sân", "đặt lịch"
+      ],
+      "responses": [
+        "Bạn có thể chọn sân, xem lịch trống và đặt trực tiếp trên trang web của chúng tôi ạ. Nếu cần hỗ trợ thêm, bạn cứ hỏi nhé.",
+        "Rất đơn giản, bạn chỉ cần chọn sân, chọn giờ, và tiến hành thanh toán là có thể giữ sân cho mình rồi."
+      ]
+    },
+    {
+      "tag": "availability_inquiry",
+      "patterns": [
+        "sân còn trống không", "check lịch trống", "xem lịch sân", "chiều nay 5h sân 5 người còn không", "thứ 7 tuần này 7h tối còn sân cầu lông không", "tôi muốn xem các giờ còn trống", "check lich dum", "cn tuan nay con san ko", "sân A1 còn trống không?", "ngày mai có sân không?", "tuần sau còn lịch không?", "kiểm tra lịch trống giúp tôi", "còn suất nào không", "8h tối nay còn sân 7 người không?", "sân tennis sáng mai còn không?"
+      ],
+      "responses": ["availability_inquiry_response"]
+    },
+    {
+        "tag": "amenities_inquiry",
+        "patterns": [
+            "sân có cho thuê bóng không", "có chỗ để xe máy không", "có bán nước uống không", "sân có wifi miễn phí không", "có phòng tắm hay thay đồ không", "sân có cho thuê giày không", "có chỗ gửi xe hơi không?", "sân có bán đồ ăn nhẹ không?", "thuê áo bib giá sao?", "tiện ích ở sân có những gì?", "có căng tin không?", "có tủ đồ cá nhân không?", "sân có mái che không?", "chất lượng cỏ thế nào"
+        ],
+        "responses": ["amenities_inquiry_response"]
+    },
+    {
+        "tag": "booking_management",
+        "patterns": [
+            "làm sao để hủy lịch đã đặt", "tôi muốn đổi giờ đặt sân", "chính sách hủy sân thế nào", "hủy sân có được hoàn tiền không", "tôi đặt nhầm giờ, có sửa được không", "xem lại lịch sử đặt sân ở đâu", "làm sao đổi lịch?", "thay đổi lịch đặt", "muốn dời sân", "quy định hủy sân", "đặt rồi có hủy được không?", "xem lại booking của tôi"
+        ],
+
+
+        
+        "responses": ["booking_management_response"]
+    },
+    {
+        "tag": "payment_methods",
+        "patterns": [
+            "thanh toán thế nào", "có chuyển khoản được không", "có nhận tiền mặt không", "thanh toán qua momo được không", "có những hình thức thanh toán nào", "có cần phải đặt cọc trước không?", "thanh toán bằng thẻ tín dụng", "có quẹt thẻ không?", "trả tiền sau được không"
+        ],
+        "responses": ["payment_methods_response"]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "Xin lỗi, tôi chỉ có thể hỗ trợ các câu hỏi liên quan đến việc tìm và đặt sân. Bạn có cần giúp gì về vấn đề này không ạ?",
+        "Tôi chưa được huấn luyện về chủ đề này. Bạn có thể hỏi tôi về giá sân, địa chỉ, lịch trống hoặc các tiện ích tại sân nhé.",
+        "Rất tiếc tôi không thể trả lời câu hỏi đó. Các chủ đề tôi có thể hỗ trợ bao gồm: giá cả, địa điểm, giờ hoạt động và hướng dẫn đặt sân.",
+        "Thông tin này nằm ngoài phạm vi hỗ trợ của tôi. Bạn có câu hỏi nào khác về việc đặt sân không?"
+      ]
+    }
+  ]
+}
