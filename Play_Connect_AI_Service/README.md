@@ -1,22 +1,58 @@
-# PlayerConnect AI Chatbot Service
+# PlayerConnect AI Services
 
-Một microservice AI độc lập được xây dựng bằng Python, TensorFlow và Flask để nhận diện ý định (intent) trong câu nói của người dùng và cung cấp phản hồi thông minh.
+Dịch vụ AI tích hợp cho ứng dụng PlayerConnect, bao gồm Chatbot Service và Recommendation Service trong một ứng dụng Flask duy nhất.
+
+## Tính năng
+
+### 🤖 Chatbot Service
+- **Intent Recognition**: Nhận diện ý định của người dùng từ tin nhắn
+- **Response Generation**: Tạo phản hồi phù hợp dựa trên intent được nhận diện
+- **TensorFlow/Keras**: Sử dụng deep learning cho việc phân loại intent
+- **NLTK**: Xử lý ngôn ngữ tự nhiên
+
+### 🎯 Recommendation Service
+- **Match Ranking**: Xếp hạng các trận đấu mở dựa trên sở thích người dùng
+- **Teammate Recommendation**: Gợi ý đồng đội phù hợp
+- **TF-IDF Vectorization**: Chuyển đổi tags thành vectors
+- **Cosine Similarity**: Tính toán độ tương đồng giữa profiles
+
+### 🔧 General Features
+- **RESTful API**: Cung cấp API endpoints để tích hợp với backend
+- **Health Check**: Endpoint kiểm tra tình trạng hoạt động của services
+- **Modular Architecture**: Tổ chức code theo modules riêng biệt
+- **Error Handling**: Xử lý lỗi toàn diện với logging
 
 ## Cấu trúc dự án
 
 ```
 Play_Connect_AI_Service/
-├── intents.json          # Dữ liệu huấn luyện (patterns và responses)
-├── training.py           # Script huấn luyện model
-├── app.py               # Flask API service
-├── requirements.txt     # Dependencies
-├── README.md           # Hướng dẫn sử dụng
-├── models/             # Thư mục chứa model đã huấn luyện (tự động tạo)
-├── words.pkl           # Từ điển từ vựng (tự động tạo)
-└── classes.pkl         # Danh sách các intent classes (tự động tạo)
+├── app.py                          # Flask API server chính
+├── training.py                     # Script huấn luyện chatbot model
+├── requirements.txt                # Dependencies
+├── README.md                      # Tài liệu
+├── modules/                       # Modules tổ chức code
+│   ├── __init__.py
+│   ├── chatbot/                   # Chatbot module
+│   │   ├── __init__.py
+│   │   └── model_handler.py       # Xử lý chatbot model
+│   └── recommendation/            # Recommendation module
+│       ├── __init__.py
+│       └── engine.py              # Recommendation engine
+├── data/                          # Dữ liệu chatbot
+│   ├── intents.json              # Dữ liệu training
+│   ├── words.pkl                 # Từ vựng đã xử lý
+│   ├── classes.pkl               # Danh sách classes
+│   └── models/
+│       └── chatbot_model.h5      # Model đã huấn luyện
+└── logs/                         # Log files
 ```
 
 ## Cài đặt
+
+### Yêu cầu hệ thống
+- Python 3.8+
+- macOS (cho tensorflow-macos)
+- pip
 
 ### 1. Kích hoạt virtual environment
 ```bash
@@ -30,12 +66,20 @@ source .venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
-### 3. Huấn luyện model
+### 3. Tải NLTK data (chỉ cần chạy một lần)
+
+```python
+import nltk
+nltk.download('punkt')
+nltk.download('wordnet')
+```
+
+### 4. Huấn luyện model
 ```bash
 python training.py
 ```
 
-### 4. Khởi chạy API service
+### 5. Khởi chạy API service
 ```bash
 python app.py
 ```
@@ -44,8 +88,12 @@ Server sẽ chạy tại: `http://localhost:5001`
 
 ## API Endpoints
 
-### 1. Predict Intent
-**POST** `/predict`
+### 🤖 Chatbot Endpoints
+
+#### 1. Predict Intent
+- **URL**: `/predict`
+- **Method**: `POST`
+- **Content-Type**: `application/json`
 
 **Request Body:**
 ```json
@@ -63,29 +111,138 @@ Server sẽ chạy tại: `http://localhost:5001`
 }
 ```
 
-### 2. Health Check
+### 🎯 Recommendation Endpoints
+
+#### 2. Rank Matches
+- **URL**: `/rank-matches`
+- **Method**: `POST`
+- **Content-Type**: `application/json`
+
+**Request Body:**
+```json
+{
+    "userTags": ["football", "beginner", "weekend"],
+    "openMatches": [
+        {
+            "id": 1,
+            "tags": ["football", "intermediate", "weekday"]
+        }
+    ]
+}
+```
+
+**Response:**
+```json
+{
+    "rankedMatches": [
+        {
+            "id": 1,
+            "tags": ["football", "intermediate", "weekday"],
+            "similarity": 0.75
+        }
+    ],
+    "totalMatches": 1
+}
+```
+
+#### 3. Recommend Teammates
+- **URL**: `/recommend-teammates`
+- **Method**: `POST`
+- **Content-Type**: `application/json`
+
+**Request Body:**
+```json
+{
+    "userTags": ["football", "beginner", "weekend"],
+    "potentialTeammates": [
+        {
+            "id": 1,
+            "tags": ["football", "beginner", "weekend"]
+        }
+    ]
+}
+```
+
+**Response:**
+```json
+{
+    "recommendedTeammates": [
+        {
+            "id": 1,
+            "tags": ["football", "beginner", "weekend"],
+            "similarity": 1.0
+        }
+    ],
+    "totalRecommendations": 1
+}
+```
+
+#### 4. Test Similarity
+- **URL**: `/test-similarity`
+- **Method**: `POST`
+- **Content-Type**: `application/json`
+
+**Request Body:**
+```json
+{
+    "tags1": ["football", "beginner"],
+    "tags2": ["football", "intermediate"]
+}
+```
+
+**Response:**
+```json
+{
+    "tags1": ["football", "beginner"],
+    "tags2": ["football", "intermediate"],
+    "similarity": 0.5
+}
+```
+
+### 🔧 General Endpoints
+
+#### 5. Health Check
 **GET** `/health`
 
 **Response:**
 ```json
 {
-  "status": "healthy",
-  "message": "AI Chatbot Service is running"
+    "status": "healthy",
+    "message": "PlayerConnect AI Services are running",
+    "services": {
+        "chatbot": "available",
+        "recommendation": "available"
+    },
+    "version": "2.0.0"
 }
 ```
 
-### 3. Home
+#### 6. Home
 **GET** `/`
 
 **Response:**
 ```json
 {
-  "message": "Welcome to PlayerConnect AI Chatbot Service",
-  "version": "1.0.0",
-  "endpoints": {
-    "predict": "/predict (POST)",
-    "health": "/health (GET)"
-  }
+    "message": "Welcome to PlayerConnect AI Services",
+    "version": "2.0.0",
+    "services": {
+        "chatbot": "AI Chatbot for user interactions",
+        "recommendation": "AI Recommendation engine for matches and teammates"
+    },
+    "endpoints": {
+        "chatbot": {
+            "predict": "/predict (POST)"
+        },
+        "recommendation": {
+            "rank_matches": "/rank-matches (POST)",
+            "recommend_teammates": "/recommend-teammates (POST)",
+            "test_similarity": "/test-similarity (POST)"
+        },
+        "general": {
+            "health": "/health (GET)",
+            "home": "/ (GET)"
+        }
+    }
 }
 ```
 
@@ -131,19 +288,101 @@ Trong file `app.py`, thay đổi giá trị `ERROR_THRESHOLD` (mặc định: 0.
 - Có cơ chế fallback khi không nhận diện được intent
 - Ngưỡng tin cậy 75% để đảm bảo độ chính xác
 
-## Tích hợp với Backend Java
+## Algorithms
 
-Service này có thể được gọi từ backend Java thông qua HTTP requests:
+### 🤖 Chatbot Algorithm
+1. **Text Preprocessing**: Tokenization và lemmatization với NLTK
+2. **Bag of Words**: Chuyển đổi text thành vector features
+3. **Neural Network**: TensorFlow/Keras model với dense layers
+4. **Intent Classification**: Dự đoán intent với confidence score
+5. **Response Selection**: Chọn response ngẫu nhiên từ intent được dự đoán
+
+### 🎯 Recommendation Algorithm
+1. **Tag Vectorization**: Sử dụng TF-IDF để chuyển tags thành vectors
+2. **Similarity Calculation**: Cosine similarity giữa user profile và candidates
+3. **Ranking**: Sắp xếp theo similarity score (cao xuống thấp)
+4. **Filtering**: Loại bỏ candidates có similarity = 0
+
+## Tích hợp với Backend
+
+Service này được thiết kế để tích hợp với PlayerConnect Spring Boot backend thông qua HTTP requests.
+
+### Ví dụ tích hợp Chatbot:
 
 ```java
-// Ví dụ với Spring Boot
-@Autowired
-private RestTemplate restTemplate;
-
-public ChatbotResponse getChatbotResponse(String message) {
-    String url = "http://localhost:5000/predict";
-    Map<String, String> request = Map.of("message", message);
+// Java Spring Boot example
+@Service
+public class ChatbotService {
     
-    return restTemplate.postForObject(url, request, ChatbotResponse.class);
+    @Value("${ai.chatbot.url}")
+    private String aiServiceUrl;
+    
+    public ChatbotResponse getChatbotResponse(String message) {
+        RestTemplate restTemplate = new RestTemplate();
+        
+        ChatbotRequest request = new ChatbotRequest(message);
+        ResponseEntity<ChatbotResponse> response = restTemplate.postForEntity(
+            aiServiceUrl + "/predict", 
+            request, 
+            ChatbotResponse.class
+        );
+        
+        return response.getBody();
+    }
 }
 ```
+
+### Ví dụ tích hợp Recommendation:
+
+```java
+@Service
+public class RecommendationService {
+    
+    @Value("${ai.recommendation.url}")
+    private String aiServiceUrl;
+    
+    public List<Match> rankMatches(List<String> userTags, List<Match> openMatches) {
+        RestTemplate restTemplate = new RestTemplate();
+        
+        RankMatchesRequest request = new RankMatchesRequest(userTags, openMatches);
+        ResponseEntity<RankMatchesResponse> response = restTemplate.postForEntity(
+            aiServiceUrl + "/rank-matches", 
+            request, 
+            RankMatchesResponse.class
+        );
+        
+        return response.getBody().getRankedMatches();
+    }
+    
+    public List<User> recommendTeammates(List<String> userTags, List<User> potentialTeammates) {
+        RestTemplate restTemplate = new RestTemplate();
+        
+        RecommendTeammatesRequest request = new RecommendTeammatesRequest(userTags, potentialTeammates);
+        ResponseEntity<RecommendTeammatesResponse> response = restTemplate.postForEntity(
+            aiServiceUrl + "/recommend-teammates", 
+            request, 
+            RecommendTeammatesResponse.class
+        );
+        
+        return response.getBody().getRecommendedTeammates();
+    }
+}
+```
+
+## Ghi chú phát triển
+
+### Chatbot
+- Model được huấn luyện với dữ liệu trong `data/intents.json`
+- Có thể mở rộng thêm intents mới bằng cách cập nhật file JSON và huấn luyện lại
+- Sử dụng `training.py` để huấn luyện lại model khi có dữ liệu mới
+
+### Recommendation
+- Algorithm hoạt động real-time, không cần training trước
+- Có thể điều chỉnh threshold similarity để filter kết quả
+- Hỗ trợ dynamic tags, không cần định nghĩa trước
+
+### General
+- Service chạy độc lập và có thể scale riêng biệt
+- Logs được ghi để debug và monitoring
+- Modular architecture giúp dễ dàng maintain và extend
+- Error handling toàn diện với HTTP status codes phù hợp

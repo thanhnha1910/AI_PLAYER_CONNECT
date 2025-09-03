@@ -24,7 +24,7 @@ documents = []
 ignore_letters = ['?', '.', ',', '!']
 
 # Đọc file intents.json
-with open('intents.json', 'r', encoding='utf-8') as file:
+with open('data/intents.json', 'r', encoding='utf-8') as file:
     intents = json.load(file)
 
 # Xử lý dữ liệu từ intents.json
@@ -50,15 +50,17 @@ print(f"Số lượng documents: {len(documents)}")
 print(f"Số lượng classes: {len(classes)}")
 print(f"Số lượng unique lemmatized words: {len(words)}")
 
-# Tạo thư mục models nếu chưa có
-if not os.path.exists('models'):
-    os.makedirs('models')
+# Tạo thư mục data và models nếu chưa có
+if not os.path.exists('data'):
+    os.makedirs('data')
+if not os.path.exists('data/models'):
+    os.makedirs('data/models')
 
 # Lưu words và classes
-with open('words.pkl', 'wb') as f:
+with open('data/words.pkl', 'wb') as f:
     pickle.dump(words, f)
 
-with open('classes.pkl', 'wb') as f:
+with open('data/classes.pkl', 'wb') as f:
     pickle.dump(classes, f)
 
 # Tạo dữ liệu huấn luyện
@@ -104,8 +106,8 @@ model.add(Dense(64, activation='relu'))
 model.add(Dropout(0.5))
 model.add(Dense(len(train_y[0]), activation='softmax'))
 
-# Compile model
-sgd = SGD(learning_rate=0.01, decay=1e-6, momentum=0.9, nesterov=True)
+# Compile model với SGD optimizer
+sgd = SGD(learning_rate=0.001, decay=1e-6, momentum=0.9, nesterov=True)
 model.compile(loss='categorical_crossentropy', optimizer=sgd, metrics=['accuracy'])
 
 # Huấn luyện model
@@ -113,7 +115,7 @@ print("Bắt đầu huấn luyện model...")
 history = model.fit(train_x, train_y, epochs=200, batch_size=5, verbose=1)
 
 # Lưu model
-model.save('models/chatbot_model.h5')
+model.save('data/models/chatbot_model.h5')
 print("Model đã được lưu thành công!")
 
 print("Huấn luyện hoàn tất!")
