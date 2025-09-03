@@ -1,0 +1,52 @@
+2025-07-18 11:09:35.857311: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M2
+2025-07-18 11:09:35.857702: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 8.00 GB
+2025-07-18 11:09:35.857720: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.67 GB
+2025-07-18 11:09:35.857994: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2025-07-18 11:09:35.858036: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Initializing PlayerConnect AI Services...
+Chatbot model loaded successfully!
+Chatbot data loaded successfully!
+Recommendation service initialized successfully!
+PlayerConnect AI Services ready!
+Khởi động PlayerConnect AI Services...
+Server sẽ chạy tại: http://localhost:5002
+Chatbot API endpoint: http://localhost:5002/predict
+Recommendation API endpoints: http://localhost:5002/rank-matches, http://localhost:5002/recommend-teammates
+ * Serving Flask app 'app'
+ * Debug mode: on
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.12:5002
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug: * Restarting with stat
+2025-07-18 11:09:39.781266: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M2
+2025-07-18 11:09:39.781426: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 8.00 GB
+2025-07-18 11:09:39.781438: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.67 GB
+2025-07-18 11:09:39.781460: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:305] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2025-07-18 11:09:39.781479: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:271] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:werkzeug: * Debugger is active!
+INFO:werkzeug: * Debugger PIN: 532-665-693
+Initializing PlayerConnect AI Services...
+Chatbot model loaded successfully!
+Chatbot data loaded successfully!
+Recommendation service initialized successfully!
+PlayerConnect AI Services ready!
+Khởi động PlayerConnect AI Services...
+Server sẽ chạy tại: http://localhost:5002
+Chatbot API endpoint: http://localhost:5002/predict
+Recommendation API endpoints: http://localhost:5002/rank-matches, http://localhost:5002/recommend-teammates
+Traceback (most recent call last):
+  File "/Users/nha/Project4/AI_SERVICE/Play_Connect_AI_Service/app.py", line 392, in <module>
+    app.run(host='0.0.0.0', port=5002, debug=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flask/app.py", line 612, in run
+    run_simple(t.cast(str, host), port, self, **options)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/werkzeug/serving.py", line 1099, in run_simple
+    run_with_reloader(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/werkzeug/_reloader.py", line 446, in run_with_reloader
+    ensure_echo_on()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/werkzeug/_reloader.py", line 426, in ensure_echo_on
+    termios.tcsetattr(sys.stdin, termios.TCSANOW, attributes)
+termios.error: (4, 'Interrupted system call')

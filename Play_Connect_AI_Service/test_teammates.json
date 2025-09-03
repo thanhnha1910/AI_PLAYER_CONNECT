@@ -1,0 +1,28 @@
+{
+  "current_user": {
+    "id": "test_user_123",
+    "sport_type": "football",
+    "skill_level": "intermediate",
+    "location": "Ho Chi Minh City",
+    "explicit_tags": ["competitive", "team_player"],
+    "implicit_tags": ["evening_player", "weekend_active"]
+  },
+  "potential_teammates": [
+    {
+      "id": "teammate_1",
+      "sport_type": "football", 
+      "skill_level": "intermediate",
+      "location": "Ho Chi Minh City",
+      "explicit_tags": ["competitive", "strategic"],
+      "implicit_tags": ["evening_player", "consistent"]
+    },
+    {
+      "id": "teammate_2",
+      "sport_type": "football",
+      "skill_level": "beginner", 
+      "location": "Ho Chi Minh City",
+      "explicit_tags": ["fun", "learning"],
+      "implicit_tags": ["morning_player", "casual"]
+    }
+  ]
+}
